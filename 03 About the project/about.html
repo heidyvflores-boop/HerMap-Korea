@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HerMap Korea — About the Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blush: #E8F0F7;
+  --rose: #A8C4D8;
+  --dusty-rose: #5B8BAA;
+  --deep-rose: #2E5F7A;
+  --cream: #F2F7FA;
+  --warm-white: #F8FBFD;
+  --warm-breeze: #B8C8DC;
+  --summer-sky: #A0D4C8;
+  --juniper: #D4E0E4;
+  --trickling: #A8C4B0;
+  --lakeside: #3D5A8A;
+  --dragonfly: #2A5A6A;
+  --warm-gray: #6A7A84;
+  --charcoal: #2A3540;
+  --soft-black: #182028;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal);
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(242,247,250,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(90,139,170,0.15);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: var(--soft-black);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--dusty-rose); font-style: italic; }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--dusty-rose); }
+.nav-links a.active { color: var(--dusty-rose); font-weight: 500; }
+
+.nav-cta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.4rem;
+  background: var(--dusty-rose);
+  color: white;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--deep-rose); transform: translateY(-1px); }
+
+/* ─── PAGE BG ─── */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 8% 15%, rgba(160,212,200,0.09) 0%, transparent 55%),
+    radial-gradient(ellipse at 92% 85%, rgba(184,200,220,0.10) 0%, transparent 55%);
+}
+
+/* ─── HERO ─── */
+.about-hero {
+  min-height: 58vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 9rem 3rem 5rem;
+  position: relative;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.about-hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 140%;
+  background: radial-gradient(ellipse at 50% 40%, rgba(160,212,200,0.14) 0%, rgba(184,200,220,0.08) 50%, transparent 72%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--dusty-rose);
+  display: block;
+}
+
+.about-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 600;
+  color: var(--soft-black);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+  position: relative;
+  max-width: 720px;
+}
+
+.about-hero h1 em {
+  font-style: italic;
+  color: var(--dusty-rose);
+}
+
+.about-hero .hero-lede {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--warm-gray);
+  line-height: 1.75;
+  max-width: 540px;
+  position: relative;
+}
+
+/* ─── SHARED SECTION ─── */
+.section {
+  padding: 5rem 3rem;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.section-alt {
+  background: var(--cream);
+  padding: 5rem 3rem;
+}
+
+.section-alt .section-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  font-weight: 600;
+  color: var(--soft-black);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--dusty-rose);
+}
+
+.body-text {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--charcoal);
+  margin-bottom: 1.25rem;
+}
+
+.body-text:last-child { margin-bottom: 0; }
+
+/* ─── PULL QUOTE ─── */
+.pull-quote {
+  border-left: 3px solid var(--rose);
+  padding: 1rem 1.5rem;
+  margin: 2rem 0;
+  background: var(--blush);
+  border-radius: 0 1rem 1rem 0;
+}
+
+.pull-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--deep-rose);
+  line-height: 1.7;
+}
+
+/* ─── THE PROBLEM — stat cards ─── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid rgba(91,139,170,0.15);
+  text-align: center;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(91,139,170,0.12);
+}
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--dusty-rose);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--warm-gray);
+  line-height: 1.5;
+}
+
+/* ─── THE APPROACH — three pillars ─── */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.pillar {
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: white;
+  border: 1px solid rgba(91,139,170,0.14);
+  transition: transform 0.22s;
+}
+
+.pillar:hover { transform: translateY(-2px); }
+
+.pillar-icon {
+  width: 44px; height: 44px;
+  border-radius: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.pillar h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--soft-black);
+  margin-bottom: 0.5rem;
+}
+
+.pillar p {
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+  line-height: 1.65;
+}
+
+/* ─── BETA PHASE — timeline ─── */
+.beta-timeline {
+  margin-top: 2.5rem;
+  position: relative;
+  padding-left: 2rem;
+}
+
+.beta-timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--rose), rgba(168,196,216,0.2));
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 1.25rem;
+}
+
+.timeline-item:last-child { margin-bottom: 0; }
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.65rem;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dusty-rose);
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px var(--rose);
+}
+
+.timeline-item.future::before {
+  background: var(--juniper);
+  box-shadow: 0 0 0 2px rgba(168,196,216,0.4);
+}
+
+.tl-phase {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-item.future .tl-phase { color: var(--warm-gray); }
+
+.tl-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--soft-black);
+  margin-bottom: 0.35rem;
+}
+
+.tl-desc {
+  font-size: 0.82rem;
+  color: var(--warm-gray);
+  line-height: 1.65;
+}
+
+/* ─── TEAM ─── */
+.team-card {
+  background: white;
+  border-radius: 2rem;
+  padding: 2.5rem;
+  border: 1px solid rgba(91,139,170,0.14);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.team-badge {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--summer-sky), var(--dusty-rose));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.team-info .institution {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+  margin-bottom: 0.4rem;
+}
+
+.team-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--soft-black);
+  margin-bottom: 0.5rem;
+}
+
+.team-info p {
+  font-size: 0.83rem;
+  color: var(--warm-gray);
+  line-height: 1.65;
+}
+
+.team-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.team-tag {
+  font-size: 0.7rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 1rem;
+  background: var(--blush);
+  color: var(--deep-rose);
+  font-weight: 500;
+}
+
+/* ─── CTA STRIP ─── */
+.cta-strip {
+  background: var(--dusty-rose);
+  padding: 4rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 70%);
+}
+
+.cta-strip h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.7rem;
+  position: relative;
+}
+
+.cta-strip p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.cta-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.btn-white {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.8rem;
+  background: white;
+  color: var(--dusty-rose);
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.22s;
+  display: inline-block;
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+
+.btn-outline-white {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.8rem;
+  background: transparent;
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  border-radius: 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.22s;
+  display: inline-block;
+}
+.btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--soft-black);
+  padding: 2.5rem 3rem 2rem;
+  color: rgba(255,255,255,0.3);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-brand .logo-footer {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: white;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.3rem;
+}
+.footer-brand .logo-footer span { color: var(--rose); font-style: italic; }
+
+.footer-tagline {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.3);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer-links a {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--rose); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.22); }
+
+.footer-rainbow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+}
+
+.rainbow-flag {
+  display: flex;
+  height: 13px;
+  border-radius: 2px;
+  overflow: hidden;
+  width: 26px;
+}
+.rainbow-flag span { flex: 1; display: block; }
+
+/* ─── DIVIDER ─── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(91,139,170,0.18), transparent);
+  margin: 0;
+}
+
+</style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+
+<!-- NAV -->
+<nav>
+<a href="../HerMap Korea.html" class="nav-logo">Her<span>Map</span> Korea</a>
+<ul class="nav-links">
+  <li><a href="../HerMap Korea.html#map">Explore</a></li>
+  <li><a href="../HerMap Korea.html#how">How It Works</a></li>
+  <li><a href="../HerMap Korea.html#review-system">Review System</a></li>
+  <li><a href="../HerMap Korea.html#collaborate">For Businesses</a></li>
+  <li><a href="about.html" class="active">About</a></li>
+  <li>
+      <a href="https://ewha.az1.qualtrics.com/jfe/form/SV_da0K5z35Mn951rg" target="_blank" style="color:var(--dusty-rose); font-weight:500;">
+        Take Our Survey
+    </a>
+  </li>
+</ul>
+<a href="../01 Review page/write-a-review.html" class="nav-cta">Share a Review</a>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="hero-eyebrow">About the Project</div>
+  <h1>A city is only as welcoming<br>as the <em>information</em> you have<br>before you arrive</h1>
+  <p class="hero-lede">HerMap Korea was built around a simple observation: the most useful information about a place for women cannot be found on any existing platform.</p>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- THE PROBLEM -->
+<section class="section" id="problem">
+  <div class="eyebrow">The Gap</div>
+  <h2 class="section-title">What existing platforms<br><em>don't tell you</em></h2>
+
+  <p class="body-text">Seoul has some of the most reviewed, photographed, and catalogued spaces on earth. Naver Map, Kakao Map, Google Maps: every café, clinic, and gym has a page. But every one of those platforms is optimized around the same signals: taste, price, aesthetics, proximity.</p>
+
+  <p class="body-text">None of them answer the questions women, especially foreign women navigating Korean spaces alone, actually ask before they go somewhere.</p>
+
+  <div class="pull-quote">
+    <p>"Will I feel comfortable there alone? Do they treat foreign women differently? Will staff make me feel unwelcome? Is this place easy to use without Korean? Can I go back by myself next time?"</p>
+  </div>
+
+  <p class="body-text">These questions live in group chats, whisper networks, and expat forums, scattered, ephemeral, and inaccessible to the next woman who needs them. There is no centralized, bilingual platform that captures and surfaces this kind of experiential intelligence. HerMap is being built to be exactly that.</p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num">0</div>
+      <div class="stat-label">bilingual platforms in Korea built around female consumer trust</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label">review categories generic platforms use, none of them safety or comfort</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">group chat messages asking "is this place okay to go alone?" with no permanent answer</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- THE APPROACH -->
+<section class="section-alt">
+  <div class="section-inner">
+    <div class="eyebrow">The Approach</div>
+    <h2 class="section-title">Not a review app.<br><em>Trust infrastructure.</em></h2>
+
+    <p class="body-text">The distinction matters. A review app aggregates opinions. Trust infrastructure creates a structured, consistent, queryable signal that improves over time and becomes more valuable the more women contribute to it.</p>
+
+    <p class="body-text">HerMap's review system is built around six experiential categories: Safety, Comfort Level, Solo-Friendliness, Language & Foreigner Accessibility, Cleanliness, and Atmosphere, each with specific filter-level signals that women select from their own experience. The result is not a star rating. It is a granular, honest, community-sourced picture of what a space actually feels like for a woman walking in alone.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon" style="background:#E0EEF7;">🛡</div>
+        <h3>Experiential filters, not stars</h3>
+        <p>Users select from specific observable signals: "felt safe alone," "no unwanted attention," "Korean helps a lot here" rather than rating on a 1–5 scale that loses nuance.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon" style="background:#DCF0EC;">🌍</div>
+        <h3>Bilingual by design</h3>
+        <p>Every review, every label, every piece of navigation exists in both English and Korean. The platform is built for foreign women in Korea without requiring them to navigate a Korean-first interface.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon" style="background:#DDE6F4;">📊</div>
+        <h3>The dataset is the product</h3>
+        <p>Each review contributes to a growing layer of female consumer behavior data: trust scores, comfort patterns, neighborhood intelligence that becomes the platform's long-term asset.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- THE BETA -->
+<section class="section" id="beta">
+  <div class="eyebrow">Where We Are</div>
+  <h2 class="section-title">This is <em>beta.</em><br>That's intentional.</h2>
+
+  <p class="body-text">HerMap Korea is currently in a structured beta phase, developed as part of the Entrepreneurship & Innovation program at Ewha Womans University. The beta has two purposes: to validate the core value proposition with real women navigating Seoul, and to begin seeding the trust dataset that makes the platform useful.</p>
+
+  <p class="body-text">The places on the map are curated and seeded by the team based on real community reviews. Beta testers experience the full product: browsing, reading reviews, navigating to Naver Maps, writing a review and provide structured feedback via survey. The goal is not scale. The goal is signal quality.</p>
+
+
+</section>
+
+<div class="section-divider"></div>
+
+<!-- THE TEAM -->
+<section class="section-alt" id="team">
+  <div class="section-inner">
+    <div class="eyebrow">The Team</div>
+    <h2 class="section-title">Built at <em>Ewha</em>,<br>for women everywhere</h2>
+
+    <p class="body-text">HerMap Korea was conceived and built by a team of graduate students in the Entrepreneurship & Innovation program at Ewha Womans University, one of Asia's leading women's universities, located in the heart of Seoul.</p>
+
+    <p class="body-text">The project emerged directly from lived experience: as international students navigating Korean spaces, the team encountered the exact information gap HerMap is designed to close. The platform is not a theoretical solution to an abstract problem. It is a practical tool built by the women who need it.</p>
+
+    <div class="team-card">
+      <div class="team-badge">🎓</div>
+      <div class="team-info">
+        <div class="institution">Ewha Womans University · Seoul, Korea</div>
+        <h3>Entrepreneurship & Innovation — Graduate Program</h3>
+        <p>A multidisciplinary team bringing together backgrounds in business strategy, UX design, data systems, and community-building. United by the conviction that trust intelligence for women is not a niche product, it is a gap in every city's information infrastructure.</p>
+        <div class="team-tags">
+          <span class="team-tag">Business Strategy</span>
+          <span class="team-tag">Product Design</span>
+          <span class="team-tag">Community Research</span>
+          <span class="team-tag">Bilingual UX</span>
+          <span class="team-tag">Data Intelligence</span>
+          <span class="team-tag">Seoul, 2025–2026</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CTA -->
+<section class="cta-strip">
+  <h2>Want to help us build it?</h2>
+  <p>Experience the beta, leave a review, or take our survey — every contribution shapes the next version.</p>
+  <div class="cta-btns">
+<a href="../HerMap Korea.html#map" class="btn-white">Explore the Map →</a>
+<a href="https://ewha.az1.qualtrics.com/jfe/form/SV_da0K5z35Mn951rg" target="_blank" class="btn-outline-white">Take the Survey</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-footer">Her<span>Map</span> Korea</div>
+      <div class="footer-tagline">Trust-based location intelligence for women in Korea.</div>
+    </div>
+<ul class="footer-links">
+  <li><a href="../HerMap Korea.html#map">Explore Map</a></li>
+  <li><a href="../01 Review page/write-a-review.html">Leave a Review</a></li>
+  <li><a href="../HerMap Korea.html#how">How It Works</a></li>
+  <li><a href="../HerMap Korea.html#collaborate">Collaborate with Us</a></li>
+</ul>
+    <ul class="footer-links">
+<ul class="footer-links">
+  <li><a href="about.html">About the Project</a></li>
+  <li><a href="../HerMap Korea.html#review-system">Review System</a></li>
+  <li><a href="https://ewha.az1.qualtrics.com/jfe/form/SV_da0K5z35Mn951rg" target="_blank">한국어</a></li>
+  <li><a href="https://ewha.az1.qualtrics.com/jfe/form/SV_da0K5z35Mn951rg" target="_blank">English</a></li>
+</ul>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 HerMap Korea — Beta Version. Built for Entrepreneurship & Innovation, Ewha Womans University.</div>
+        <span style="background:#E40303;"></span>
+        <span style="background:#FF8C00;"></span>
+        <span style="background:#FFED00;"></span>
+        <span style="background:#008026;"></span>
+        <span style="background:#004DFF;"></span>
+        <span style="background:#750787;"></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HerMap Korea — Beta Feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blush: #E8F0F7;
+    --rose: #A8C4D8;
+    --dusty-rose: #5B8BAA;
+    --deep-rose: #2E5F7A;
+    --cream: #F2F7FA;
+    --warm-white: #F8FBFD;
+    --sage: #B5CADA;
+    --warm-gray: #6A7A84;
+    --charcoal: #2A3540;
+    --soft-black: #182028;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(242,247,250,0.96);
+    border-bottom: 1px solid rgba(90,139,170,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    font-weight: 500;
+    color: var(--soft-black);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--dusty-rose); font-style: italic; }
+
+  .nav-back {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--dusty-rose); }
+
+  /* ─── MAIN ─── */
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .card-outer {
+    background: rgba(232,240,247,0.5);
+    border-radius: 2rem;
+    padding: 0.5rem;
+    max-width: 560px;
+    width: 100%;
+    animation: fadeUp 0.55s cubic-bezier(0.4,0,0.2,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* eyebrow strip */
+  .card-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .eyebrow-icon { font-size: 1.4rem; }
+
+  .eyebrow-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .eyebrow-tag {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dusty-rose);
+  }
+
+  .eyebrow-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--soft-black);
+    letter-spacing: 0.01em;
+  }
+  .eyebrow-title em { color: var(--dusty-rose); font-style: italic; }
+
+  /* inner white card */
+  .card-inner {
+    background: white;
+    border-radius: 1.6rem;
+    padding: 2.5rem 2.5rem 2rem;
+  }
+
+  .card-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    font-weight: 600;
+    color: var(--soft-black);
+    line-height: 1.3;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-body {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--warm-gray);
+    margin-bottom: 0.9rem;
+  }
+  .card-body strong { color: var(--charcoal); font-weight: 500; }
+
+  .card-divider {
+    height: 1px;
+    background: rgba(90,139,170,0.12);
+    margin: 1.6rem 0;
+  }
+
+  /* checklist */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 2rem;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.85rem;
+    color: var(--charcoal);
+    opacity: 0;
+    transform: translateX(-8px);
+    animation: slideIn 0.4s ease forwards;
+  }
+
+  .check-item:nth-child(1) { animation-delay: 0.15s; }
+  .check-item:nth-child(2) { animation-delay: 0.28s; }
+  .check-item:nth-child(3) { animation-delay: 0.41s; }
+  .check-item:nth-child(4) { animation-delay: 0.54s; }
+
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .check-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .check-icon.done {
+    background: var(--blush);
+    color: var(--dusty-rose);
+  }
+
+  .check-icon.pending {
+    background: rgba(90,139,170,0.08);
+    color: var(--warm-gray);
+  }
+
+  /* CTAs */
+  .cta-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.95rem 1.5rem;
+    background: var(--dusty-rose);
+    color: white;
+    border: none;
+    border-radius: 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.22s, transform 0.18s, box-shadow 0.22s;
+    box-shadow: 0 4px 20px rgba(91,139,170,0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--deep-rose);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(46,95,122,0.3);
+  }
+
+  .btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.5rem;
+    background: white;
+    color: var(--warm-gray);
+    border: 1.5px solid rgba(90,139,170,0.2);
+    border-radius: 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--dusty-rose);
+    color: var(--dusty-rose);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.7rem;
+    color: rgba(106,122,132,0.5);
+    letter-spacing: 0.04em;
+  }
+
+  footer span { color: rgba(91,139,170,0.6); }
+
+  /* ─── SPARKLES ─── */
+  #sparkle-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body > *:not(#sparkle-canvas) { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../HerMap Korea.html" class="nav-logo">Her<span>Map</span> Korea</a>
+  <a href="../HerMap Korea.html" class="nav-back">← back to site</a>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <div class="card-outer">
+
+    <!-- eyebrow -->
+    <div class="card-eyebrow">
+      <div class="eyebrow-icon">🗺️</div>
+      <div class="eyebrow-text">
+        <span class="eyebrow-tag">Beta Feedback · 2026</span>
+      </div>
+    </div>
+
+    <!-- inner card -->
+    <div class="card-inner">
+
+      <h1 class="card-heading">
+        Are you done exploring HerMap<br>and ready to share your thoughts?
+      </h1>
+
+      <p class="card-body">
+HerMap exists because women deserve <strong>honest, community-sourced</strong> information about the places they visit. We are a student team building this from scratch, and your perspective is the most valuable data we have.        
+      </p>
+
+      <p class="card-body">
+        The survey takes <strong>less than 3 minutes</strong> and covers your experience with our map, reviews, and overall concept. No right or wrong answers, just your honest feeling. 🗺️
+      </p>
+
+      <div class="card-divider"></div>
+
+      <!-- checklist -->
+      <div class="checklist">
+        <div class="check-item">
+          <div class="check-icon done">✓</div>
+          <span>navigated the map and opened a place</span>
+        </div>
+        <div class="check-item">
+          <div class="check-icon done">✓</div>
+          <span>read through real community reviews</span>
+        </div>
+        <div class="check-item">
+          <div class="check-icon done">✓</div>
+          <span>understood how the trust system works</span>
+        </div>
+        <div class="check-item">
+          <div class="check-icon pending">→</div>
+          <span>ready to tell us what landed and what didn't?</span>
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="cta-stack">
+        <a href="https://ewha.az1.qualtrics.com/jfe/form/SV_da0K5z35Mn951rg" target="_blank" class="btn-primary">
+          Yes, take me to the survey →
+        </a>
+<a href="../HerMap Korea.html" class="btn-secondary">
+  Not yet, go back to the website
+</a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  HerMap Korea · Seoul &nbsp;·&nbsp; beta 2026 &nbsp;&nbsp;<span>♡</span>&nbsp;&nbsp; thank you for your time
+</footer>
+
+<canvas id="sparkle-canvas"></canvas>
+
+<script>
+const canvas = document.getElementById('sparkle-canvas');
+const ctx    = canvas.getContext('2d');
+
+// Palette pulled from HerMap design tokens
+const COLORS = [
+  'rgba(91,139,170,',   // dusty-rose (blue)
+  'rgba(168,196,216,',  // rose
+  'rgba(181,202,218,',  // sage
+  'rgba(168,196,176,',  // trickling green
+  'rgba(160,212,200,',  // summer-sky
+];
+
+const SHAPES = ['✦', '✧', '·', '⋆', '✶'];
+
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function rand(min, max) { return Math.random() * (max - min) + min; }
+
+function spawn() {
+  return {
+    x:     rand(0, W),
+    y:     rand(H * 0.6, H + 40),   // start from lower 60% and below
+    size:  rand(8, 18),
+    speed: rand(0.4, 1.1),
+    drift: rand(-0.35, 0.35),
+    alpha: 0,
+    alphaTarget: rand(0.35, 0.75),
+    alphaSpeed: rand(0.008, 0.018),
+    fading: false,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
+    rotation: rand(0, Math.PI * 2),
+    rotSpeed: rand(-0.015, 0.015),
+    wobble: rand(0, Math.PI * 2),
+    wobbleSpeed: rand(0.01, 0.03),
+  };
+}
+
+// seed initial particles scattered across screen
+for (let i = 0; i < 28; i++) {
+  const p = spawn();
+  p.y = rand(0, H);   // scatter vertically on load
+  p.alpha = rand(0, p.alphaTarget);
+  particles.push(p);
+}
+
+function tick() {
+  ctx.clearRect(0, 0, W, H);
+
+  // spawn new particles gradually
+  if (particles.length < 38 && Math.random() < 0.04) {
+    particles.push(spawn());
+  }
+
+  particles.forEach((p, i) => {
+    p.wobble += p.wobbleSpeed;
+    p.x      += p.drift + Math.sin(p.wobble) * 0.3;
+    p.y      -= p.speed;
+    p.rotation += p.rotSpeed;
+
+    // fade in
+    if (!p.fading && p.alpha < p.alphaTarget) {
+      p.alpha = Math.min(p.alpha + p.alphaSpeed, p.alphaTarget);
+    }
+
+    // start fading when near top
+    if (p.y < H * 0.18) p.fading = true;
+    if (p.fading) p.alpha -= p.alphaSpeed * 0.8;
+
+    // draw
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.font        = `${p.size}px serif`;
+    ctx.fillStyle   = p.color + '1)';
+    ctx.textAlign   = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(p.shape, 0, 0);
+    ctx.restore();
+
+    // recycle when gone
+    if (p.alpha <= 0 || p.y < -20) {
+      particles[i] = spawn();
+    }
+  });
+
+  requestAnimationFrame(tick);
+}
+
+tick();
+</script>
+</body>
+</html>

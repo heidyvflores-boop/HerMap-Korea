@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HerMap Korea — Discover Seoul, Safely</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blush: #E8F0F7;
+  --rose: #A8C4D8;
+  --dusty-rose: #5B8BAA;
+  --deep-rose: #2E5F7A;
+  --cream: #F2F7FA;
+  --warm-white: #F8FBFD;
+  --sage: #B5CADA;
+  --deep-sage: #3D7A8A;
+  --teal: #2A7A6E;"col
+  --warm-breeze: #B8C8DC;
+  --summer-sky: #A0D4C8;
+  --juniper: #D4E0E4;
+  --trickling: #A8C4B0;
+  --lakeside: #3D5A8A;
+  --dragonfly: #2A5A6A;
+  --warm-gray: #6A7A84;
+  --charcoal: #2A3540;
+  --soft-black: #182028;
+}
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(242,247,250,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(90,139,170,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    font-weight: 500;
+    color: var(--soft-black);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--dusty-rose);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--dusty-rose); }
+
+.nav-cta,
+.nav-cta:visited {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.4rem;
+  background: var(--dusty-rose);
+  color: white;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.nav-cta:hover {
+  background: var(--deep-rose);
+  color: white;
+  transform: translateY(-1px);
+}
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 3rem 4rem;
+    position: relative;
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%; right: -5%;
+    width: 55%;
+    height: 115%;
+    background: radial-gradient(ellipse at 60% 40%, rgba(160,212,200,0.22) 0%, rgba(184,200,220,0.12) 50%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 2; max-width: 540px; }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dusty-rose);
+    margin-bottom: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--dusty-rose);
+    display: block;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.12;
+    color: var(--soft-black);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--dusty-rose);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--warm-gray);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 420px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    background: var(--dusty-rose);
+    color: white;
+    border: none;
+    border-radius: 2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary:hover { background: var(--deep-rose); transform: translateY(-2px); }
+
+  .btn-secondary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--charcoal);
+    border: 1px solid rgba(58,51,46,0.25);
+    border-radius: 2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--dusty-rose);
+    color: var(--dusty-rose);
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70vh;
+  }
+
+  /* Decorative floating card in hero */
+  .hero-card-cluster {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .floating-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 8px 40px rgba(90,139,170,0.12), 0 2px 8px rgba(0,0,0,0.04);
+    position: absolute;
+  }
+
+  .fc-main {
+    width: 85%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+  }
+
+  .fc-small-1 {
+    width: 60%;
+    top: 5%;
+    right: 0;
+    z-index: 2;
+    transform: rotate(4deg);
+    opacity: 0.9;
+  }
+
+  .fc-small-2 {
+    width: 55%;
+    bottom: 8%;
+    left: 0;
+    z-index: 2;
+    transform: rotate(-3deg);
+    opacity: 0.85;
+  }
+
+  .place-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--soft-black);
+    margin-bottom: 0.3rem;
+  }
+
+  .place-type {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dusty-rose);
+    margin-bottom: 0.8rem;
+  }
+
+  .rating-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.6rem;
+  }
+
+  .rating-pill {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .rp-green { background: #E0F0EE; color: #2A7A6E; }
+  .rp-rose { background: var(--blush); color: var(--deep-rose); }
+  .rp-sage { background: #DFF0E8; color: #3A7A5A; }
+
+  .review-snippet {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--warm-gray);
+    line-height: 1.5;
+  }
+
+  .map-mini-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .map-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--blush);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+
+  .map-card-text .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--soft-black);
+  }
+
+  .map-card-text .sub {
+    font-size: 0.72rem;
+    color: var(--warm-gray);
+    margin-top: 0.15rem;
+  }
+
+  /* ─── DIVIDER ─── */
+  .wave-divider {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    background: var(--cream);
+  }
+
+  /* ─── MAP SECTION ─── */
+  .map-section {
+    padding: 5rem 3rem;
+    background: var(--warm-white);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dusty-rose);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 600;
+    color: var(--soft-black);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--dusty-rose); }
+
+  .section-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--warm-gray);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ─── CATEGORY FILTERS ─── */
+  .category-filters {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .cat-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.3rem;
+    border-radius: 2rem;
+    border: 1.5px solid rgba(90,139,170,0.3);
+    background: white;
+    color: var(--warm-gray);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+
+  .cat-btn .cat-icon { font-size: 1rem; }
+
+  .cat-btn:hover {
+    border-color: var(--dusty-rose);
+    color: var(--dusty-rose);
+    transform: translateY(-1px);
+  }
+
+  .cat-btn.active {
+    background: var(--dusty-rose);
+    border-color: var(--dusty-rose);
+    color: white;
+    box-shadow: 0 4px 16px rgba(91,139,170,0.3);
+  }
+
+  /* ─── MAP WRAPPER ─── */
+  .map-wrapper {
+    position: relative;
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: 0 12px 60px rgba(90,139,170,0.15), 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid rgba(90,139,170,0.18);
+    height: 560px;
+    background: #f0ebe4;
+  }
+
+  .map-overlay-ui {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .map-badge {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .dot-live {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #5cba70;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .naver-attr {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    background: white;
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.7rem;
+    color: var(--warm-gray);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+    z-index: 10;
+  }
+
+  /* Naver Map iframe */
+  #map-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* Pin popup preview */
+  .pin-preview {
+    position: absolute;
+    bottom: 3.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    background: white;
+    border-radius: 1.25rem;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    width: 280px;
+    display: none;
+  }
+
+  .pin-preview.visible { display: block; animation: slideUp 0.3s ease; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+
+  /* Sample pins overlay on map */
+  .pins-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .map-pin {
+    position: absolute;
+    pointer-events: all;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(-50%, -100%);
+    transition: transform 0.2s;
+  }
+
+  .map-pin:hover { transform: translate(-50%, -100%) scale(1.1); }
+
+  .pin-bubble {
+    width: 42px;
+    height: 42px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    font-size: 1.1rem;
+    position: relative;
+  }
+
+  .pin-bubble-inner {
+    transform: rotate(45deg);
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .pin-label {
+    margin-top: 8px;
+    background: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.4rem;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+    white-space: nowrap;
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+
+  /* Pin colors by category */
+  .pin-cafe .pin-bubble { background: #A8C4D8; }
+  .pin-wellness .pin-bubble { background: #A0D4C8; }
+  .pin-gym .pin-bubble { background: #3D5A8A; }
+  .pin-event .pin-bubble { background: #A8C4B0; }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section {
+    padding: 5rem 3rem;
+    background: var(--cream);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .step-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,123,132,0.25);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--soft-black);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    line-height: 1.7;
+  }
+
+  /* ─── REVIEW CATEGORIES ─── */
+  .categories-section {
+    padding: 5rem 3rem;
+    background: var(--warm-white);
+  }
+
+  .review-cats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .review-cat-card {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(90,139,170,0.18);
+    text-align: center;
+    transition: all 0.25s;
+  }
+
+  .review-cat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(91,139,170,0.12);
+    border-color: rgba(91,139,170,0.4);
+  }
+
+  .cat-emoji { font-size: 1.6rem; margin-bottom: 0.6rem; }
+
+  .cat-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--soft-black);
+    margin-bottom: 0.3rem;
+  }
+
+  .cat-desc { font-size: 0.72rem; color: var(--warm-gray); line-height: 1.5; }
+
+  /* ─── CTA BAND ─── */
+  .cta-band {
+    padding: 4rem 3rem;
+    background: var(--dusty-rose);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 70%);
+  }
+
+  .cta-band h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.8rem;
+    position: relative;
+  }
+
+  .cta-band p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .btn-white {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 2.2rem;
+    background: white;
+    color: var(--dusty-rose);
+    border: none;
+    border-radius: 2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+    position: relative;
+  }
+
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--soft-black);
+    padding: 3rem 3rem 2rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand .logo-footer {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: white;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.4rem;
+  }
+
+  .footer-brand .logo-footer span { color: var(--rose); font-style: italic; }
+
+  .footer-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--rose); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .footer-rainbow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  .rainbow-flag {
+    display: flex;
+    height: 14px;
+    border-radius: 2px;
+    overflow: hidden;
+    width: 28px;
+  }
+
+  .rainbow-flag span {
+    flex: 1;
+    display: block;
+  }
+
+  /* Animated gentle scroll cue */
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0.45;
+    animation: bob 2.5s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  .scroll-cue span {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  .scroll-cue svg { width: 18px; height: 18px; stroke: var(--warm-gray); fill: none; }
+
+  /* ─── REVIEW POPUP ─── */
+  .review-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(30,26,24,0.55);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .review-popup.open { display: flex; }
+
+  .popup-card {
+    background: var(--warm-white);
+    border-radius: 2rem;
+    padding: 2rem 2.5rem;
+    max-width: 440px;
+    width: 90%;
+    position: relative;
+    animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .popup-close {
+    position: absolute;
+    top: 1rem; right: 1.25rem;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--warm-gray);
+    line-height: 1;
+    padding: 0.25rem;
+  }
+
+  .popup-type-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    background: var(--blush);
+    color: var(--deep-rose);
+    margin-bottom: 0.75rem;
+  }
+
+  .popup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--soft-black);
+    margin-bottom: 0.3rem;
+  }
+
+  .popup-location {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  /* ─── PILL TAG CLOUD (replaces fake score bars) ─── */
+  .pill-section {
+    margin-bottom: 1.25rem;
+  }
+
+  .pill-section-heading {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 0.6rem;
+  }
+
+  .pill-group {
+    margin-bottom: 0.85rem;
+  }
+
+  .pill-group-label {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dusty-rose);
+    margin-bottom: 0.4rem;
+    opacity: 0.75;
+  }
+
+  .pill-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .pill-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.28rem 0.75rem;
+    border-radius: 2rem;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+
+  .pill-safety   { background: #E0F0EE; color: #1E6A60; }
+  .pill-comfort  { background: var(--blush); color: var(--deep-rose); }
+  .pill-access   { background: #E8EEF6; color: var(--lakeside); }
+  .pill-solo     { background: #EDF0E8; color: #3A6040; }
+
+  .popup-review-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--charcoal);
+    line-height: 1.7;
+    padding: 1rem;
+    background: var(--blush);
+    border-radius: 1rem;
+    margin-bottom: 1.25rem;
+    border-left: 3px solid var(--rose);
+  }
+
+  .popup-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .popup-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 0.7rem;
+    border-radius: 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  .popup-naver {
+    background: #03C75A;
+    color: white;
+  }
+
+  .popup-naver:hover { background: #02a84c; transform: translateY(-1px); }
+
+  .popup-reviews {
+    background: var(--blush);
+    color: var(--deep-rose);
+  }
+
+  .popup-reviews:hover { background: var(--rose); color: white; transform: translateY(-1px); }
+
+  /* ─── REVIEW TEXT TRUNCATION ─── */
+  .review-block { margin-bottom: 1.25rem; }
+
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .lang-btn {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.65rem;
+    border-radius: 1rem;
+    border: 1.5px solid rgba(91,139,170,0.3);
+    background: transparent;
+    color: var(--warm-gray);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--dusty-rose);
+    border-color: var(--dusty-rose);
+    color: white;
+  }
+
+  .popup-review-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--charcoal);
+    line-height: 1.7;
+    padding: 1rem;
+    background: var(--blush);
+    border-radius: 1rem;
+    margin-bottom: 0;
+    border-left: 3px solid var(--rose);
+  }
+
+  .review-inner {
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .review-inner.collapsed {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .read-more-btn {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--dusty-rose);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s;
+  }
+
+  .read-more-btn:hover { color: var(--deep-rose); }
+
+  /* ─── POPUP META ROW ─── */
+  .popup-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .popup-stars {
+    font-size: 0.9rem;
+    color: #E8A838;
+    letter-spacing: 0.06em;
+  }
+
+  .popup-naver-mini {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: white;
+    background: #03C75A;
+    padding: 0.22rem 0.65rem;
+    border-radius: 1rem;
+    text-decoration: none;
+    transition: background 0.18s;
+    white-space: nowrap;
+  }
+  .popup-naver-mini:hover { background: #02a84c; }
+
+  /* ─── REVIEWS SECTION ─── */
+  .reviews-section { margin-top: 1rem; }
+
+  .reviews-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .reviews-section-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  /* ─── INDIVIDUAL REVIEW CARD ─── */
+  .review-card {
+    background: var(--cream);
+    border-radius: 1rem;
+    padding: 0.9rem 1rem;
+    border-left: 3px solid var(--rose);
+    margin-bottom: 0.65rem;
+  }
+
+  .review-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .reviewer-role {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--dusty-rose);
+    background: rgba(201,123,132,0.1);
+    padding: 0.18rem 0.55rem;
+    border-radius: 1rem;
+    white-space: nowrap;
+  }
+
+  .review-card-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--charcoal);
+    line-height: 1.7;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .review-card-text.truncated {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .read-more-btn {
+    background: none;
+    border: none;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--dusty-rose);
+    cursor: pointer;
+    padding: 0.3rem 0 0;
+    display: block;
+    letter-spacing: 0.03em;
+    transition: color 0.18s;
+  }
+  .read-more-btn:hover { color: var(--deep-rose); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Her<span>Map</span> Korea</a>
+<ul class="nav-links">
+  <li><a href="#map">Explore</a></li>
+  <li><a href="#how">How It Works</a></li>
+  <li><a href="#review-system">Review System</a></li>
+  <li><a href="#collaborate">For Businesses</a></li>
+  <li><a href="03 About the project/about.html">About</a></li>
+  <li>
+    <a href="https://ewha.az1.qualtrics.com/jfe/form/SV_da0K5z35Mn951rg" target="_blank" style="color:var(--dusty-rose); font-weight:500;">
+      Take Our Survey
+    </a>
+  </li>
+</ul>
+<a href="01 Review page/write-a-review.html" class="nav-cta">Share a Review</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Women-centered. Community-powered</div>
+    <h1 class="hero-title">
+      Discover the city<br>
+      you <em>actually</em><br>
+      feel safe in
+    </h1>
+    <p class="hero-subtitle">
+      Trust-based location intelligence built for women navigating Korea — bilingual, honest, and community-powered.
+    </p>
+    <div class="hero-actions">
+      <a href="#map" class="btn-primary">Explore the Map ↓</a>
+      <a href="#how" class="btn-secondary">How It Works</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-cluster" style="position:relative; height: 380px;">
+      <!-- Main card -->
+      <div class="floating-card fc-main">
+        <div class="place-type">☕ Study Café · Mapo-gu</div>
+        <div class="place-name">Café Libre, Hongdae</div>
+        <div class="rating-row">
+          <span class="rating-pill rp-green">✓ Solo-friendly</span>
+          <span class="rating-pill rp-rose">♡ Foreigner-friendly</span>
+          <span class="rating-pill rp-sage">✓ Late-night safe</span>
+        </div>
+        <div class="review-snippet">"Staff were warm and I never felt watched. Came back three times alone."</div>
+      </div>
+      <!-- Small card 1 -->
+      <div class="floating-card fc-small-1">
+        <div class="map-mini-card">
+          <div class="map-dot">🏋️</div>
+          <div class="map-card-text">
+            <div class="title">CoreFit Studio</div>
+            <div class="sub">Safety 4.8 · Gangnam</div>
+          </div>
+        </div>
+      </div>
+      <!-- Small card 2 -->
+      <div class="floating-card fc-small-2">
+        <div class="map-mini-card">
+          <div class="map-dot">🌿</div>
+          <div class="map-card-text">
+            <div class="title">Healing Clinic Itaewon</div>
+            <div class="sub">Comfort 4.7 · Yongsan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Explore</span>
+    <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section" id="map">
+  <div class="section-header">
+    <div class="section-eyebrow">Explore Seoul</div>
+    <h2 class="section-title">Find your <em>trusted</em> places</h2>
+    <p class="section-sub">Click any pin to read community-powered ratings built around women's experience: safety, comfort, solo-friendliness, and more.</p>
+  </div>
+
+  <!-- Category filters -->
+  <div class="category-filters">
+    <button class="cat-btn active" data-cat="all" onclick="filterCat(this,'all')">
+      <span class="cat-icon">✦</span> All Places
+    </button>
+    <button class="cat-btn" data-cat="cafe" onclick="filterCat(this,'cafe')">
+      <span class="cat-icon">☕</span> Study Cafés
+    </button>
+    <button class="cat-btn" data-cat="wellness" onclick="filterCat(this,'wellness')">
+      <span class="cat-icon">🌿</span> Clinics & Wellness
+    </button>
+    <button class="cat-btn" data-cat="gym" onclick="filterCat(this,'gym')">
+      <span class="cat-icon">🏋️</span> Gyms & Fitness
+    </button>
+    <button class="cat-btn" data-cat="event" onclick="filterCat(this,'event')">
+      <span class="cat-icon">🌸</span> Women's Events
+    </button>
+  </div>
+
+  <!-- Map -->
+  <div class="map-wrapper" style="max-width: 900px; margin: 0 auto;">
+    <div class="map-overlay-ui">
+      <div class="map-badge">
+        <div class="dot-live"></div>
+        <span id="pin-count">15 reviewed places</span>
+      </div>
+      <div class="map-badge" style="font-size:0.68rem; color: #888;">
+        🗺 Powered by Naver Maps
+      </div>
+    </div>
+
+    <!-- Naver Map embed (search-based, centered on Seoul) -->
+    <iframe
+      id="map-frame"
+      src="https://map.naver.com/v5/search/서울%20여성%20카페?c=14136534.6963,4518029.4264,13,0,0,0,dh"
+      title="HerMap Korea — Seoul"
+      allowfullscreen
+    ></iframe>
+
+    <!-- Custom pin overlay layer (visual demo pins) -->
+    <div class="pins-layer" id="pins-layer">
+      <!-- Pins will be injected by JS -->
+    </div>
+
+    <!-- Naver attribution note -->
+    <div class="naver-attr">© Naver Corp.</div>
+  </div>
+
+  <p style="text-align:center; font-size:0.75rem; color:var(--warm-gray); margin-top:1.25rem; font-style:italic;">
+    Click "Ready to go?" on any pin to open directions in Naver Maps →
+  </p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-header">
+    <div class="section-eyebrow">The Process</div>
+    <h2 class="section-title">How <em>HerMap</em> works</h2>
+    <p class="section-sub">Real experiences from the community, mapped and filtered for women navigating Korea..</p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">Browse & filter</div>
+      <p class="step-desc">Use category filters to find study cafés, clinics, gyms, or community events near you — in Korean or English.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">📋</div>
+      <div class="step-title">Read honest reviews</div>
+      <p class="step-desc">Click any pin to read women's multi-dimensional ratings — safety, comfort, solo-friendliness, and more.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">🗺</div>
+      <div class="step-title">Go with confidence</div>
+      <p class="step-desc">Hit "Ready to go?" and we hand you off to Naver Maps so you can navigate there directly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW SYSTEM CATEGORIES -->
+<section class="categories-section" id="review-system">
+  <div class="section-header">
+    <div class="section-eyebrow">Trust Infrastructure</div>
+    <h2 class="section-title">What women <em>actually</em> rate</h2>
+    <p class="section-sub">Not just stars. Our review system captures what generic platforms miss.</p>
+  </div>
+
+<div class="review-cats-grid">
+  <div class="review-cat-card">
+    <div class="cat-emoji">🛡</div>
+    <div class="cat-label">Safety</div>
+    <div class="cat-desc">How safe reviewers felt in and around the place, including lighting, crowd behavior, visibility, and overall sense of security.</div>
+  </div>
+
+  <div class="review-cat-card">
+    <div class="cat-emoji">🧘</div>
+    <div class="cat-label">Comfort Level</div>
+    <div class="cat-desc">How relaxed, welcome, and emotionally comfortable reviewers felt while spending time there.</div>
+  </div>
+
+  <div class="review-cat-card">
+    <div class="cat-emoji">🪑</div>
+    <div class="cat-label">Solo-Friendly</div>
+    <div class="cat-desc">How comfortable the place felt for women visiting alone, studying alone, exercising alone, or waiting alone.</div>
+  </div>
+
+  <div class="review-cat-card">
+    <div class="cat-emoji">🌍</div>
+    <div class="cat-label">Language & Accessibility</div>
+    <div class="cat-desc">English support, clear communication, and how easy the place felt to navigate for non-Korean or international visitors.</div>
+  </div>
+
+  <div class="review-cat-card">
+    <div class="cat-emoji">✨</div>
+    <div class="cat-label">Cleanliness</div>
+    <div class="cat-desc">Reviewers’ impression of hygiene, maintenance, restrooms, equipment, and overall care of the space.</div>
+  </div>
+
+  <div class="review-cat-card">
+    <div class="cat-emoji">🌊</div>
+    <div class="cat-label">Atmosphere & Crowd</div>
+    <div class="cat-desc">The general mood of the place, including noise level, crowd behavior, seating layout, and whether the space felt calm or tense.</div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <h2>Been somewhere worth sharing?</h2>
+  <p>Your review helps the next person feel less alone navigating this city.</p>
+<a href="01 Review page/write-a-review.html" class="btn-white">Leave a Review →</a>
+</section>
+
+<!-- BUSINESS / FOR PARTNERS -->
+<section id="collaborate" style="padding: 5rem 3rem; background: var(--cream);">
+  <div class="section-header">
+    <div class="section-eyebrow">For Businesses</div>
+    <h2 class="section-title">Collaborate <em>with us</em></h2>
+    <p class="section-sub">HerMap Korea is building the most trusted female consumer dataset in Korea. Here's how businesses grow with us.</p>
+  </div>
+
+  <!-- Phase cards -->
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 860px; margin: 0 auto 3.5rem;">
+
+    <!-- Phase 1 -->
+    <div style="background: white; border-radius: 1.75rem; padding: 2rem; border: 1.5px solid rgba(91,139,170,0.2); position:relative; overflow:hidden;">
+      <div style="position:absolute; top:-1.5rem; right:-1rem; font-family:'Cormorant Garamond',serif; font-size:7rem; font-weight:300; color:rgba(91,139,170,0.07); line-height:1; pointer-events:none;">01</div>
+      <div style="display:inline-block; font-size:0.68rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; padding:0.3rem 0.9rem; background:var(--blush); color:var(--deep-rose); border-radius:1rem; margin-bottom:1rem;">Phase 1 · Now</div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:600; color:var(--soft-black); margin-bottom:0.5rem;">Build Trust, Grow Visibility</h3>
+      <p style="font-size:0.82rem; color:var(--warm-gray); line-height:1.7; margin-bottom:1.25rem;">Free listing with verified user reviews. Businesses organically gain trust scores and female consumer attention — no paid placement required.</p>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:0.5rem;">
+        <li style="font-size:0.8rem; color:var(--charcoal); display:flex; align-items:center; gap:0.5rem;"><span style="color:var(--dusty-rose);">✦</span> Free business profile page</li>
+        <li style="font-size:0.8rem; color:var(--charcoal); display:flex; align-items:center; gap:0.5rem;"><span style="color:var(--dusty-rose);">✦</span> Real user trust scores</li>
+        <li style="font-size:0.8rem; color:var(--charcoal); display:flex; align-items:center; gap:0.5rem;"><span style="color:var(--dusty-rose);">✦</span> Visibility to women & expat community</li>
+        <li style="font-size:0.8rem; color:var(--charcoal); display:flex; align-items:center; gap:0.5rem;"><span style="color:var(--dusty-rose);">✦</span> Bilingual KR / EN presence</li>
+      </ul>
+    </div>
+
+    <!-- Phase 2 -->
+    <div style="background: var(--dusty-rose); border-radius: 1.75rem; padding: 2rem; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:-1.5rem; right:-1rem; font-family:'Cormorant Garamond',serif; font-size:7rem; font-weight:300; color:rgba(255,255,255,0.1); line-height:1; pointer-events:none;">02</div>
+      <div style="display:inline-block; font-size:0.68rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; padding:0.3rem 0.9rem; background:rgba(255,255,255,0.2); color:white; border-radius:1rem; margin-bottom:1rem;">Phase 2 </div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:600; color:white; margin-bottom:0.5rem;">Premium Partnership Tiers</h3>
+      <p style="font-size:0.82rem; color:rgba(255,255,255,0.8); line-height:1.7; margin-bottom:1.25rem;">Unlock tools to actively engage your female customer base and gain actionable consumer intelligence.</p>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:0.5rem;">
+        <li style="font-size:0.8rem; color:rgba(255,255,255,0.9); display:flex; align-items:center; gap:0.5rem;"><span style="color:rgba(255,255,255,0.6);">✦</span> <strong style="font-weight:500;">Sponsored listings</strong> — clearly labeled, trust-score separate</li>
+        <li style="font-size:0.8rem; color:rgba(255,255,255,0.9); display:flex; align-items:center; gap:0.5rem;"><span style="color:rgba(255,255,255,0.6);">✦</span> <strong style="font-weight:500;">"Women-Approved" badge</strong> — earned, not bought</li>
+        <li style="font-size:0.8rem; color:rgba(255,255,255,0.9); display:flex; align-items:center; gap:0.5rem;"><span style="color:rgba(255,255,255,0.6);">✦</span> <strong style="font-weight:500;">Consumer insights</strong> — comfort trends, audience analytics</li>
+        <li style="font-size:0.8rem; color:rgba(255,255,255,0.9); display:flex; align-items:center; gap:0.5rem;"><span style="color:rgba(255,255,255,0.6);">✦</span> <strong style="font-weight:500;">Event & booking partnerships</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:2.5rem;">
+<a href="02 Survey redirecting/beta-survey.html" class="btn-primary">Collaborate with HerMap →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-footer">Her<span>Map</span> Korea</div>
+      <div class="footer-tagline">Trust-based location intelligence for women in Korea.</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#map">Explore Map</a></li>
+<li><a href="01 Review page/write-a-review.html">Leave a Review</a></li>
+      <li><a href="#how">How It Works</a></li>
+<li><a href="02 Survey redirecting/beta-survey.html">Collaborate with Us</a></li>
+    </ul>
+    <ul class="footer-links">
+<ul class="footer-links">
+<li><a href="03 About the project/about.html">About the Project</a></li>
+  <li><a href="02 Survey redirecting/beta-survey.html">Privacy Policy</a></li>
+  <li><a href="02 Survey redirecting/beta-survey.html">한국어</a></li>
+  <li><a href="02 Survey redirecting/beta-survey.html">English</a></li>
+</ul>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 HerMap Korea — Beta Version. Built for Entrepreneurship & Innovation, Ewha Womans University.</div>
+
+  </div>
+  </div>
+</footer>
+
+<!-- REVIEW POPUP -->
+<div class="review-popup" id="reviewPopup">
+  <div class="popup-card">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-type-badge" id="popup-badge">☕ Study Café</div>
+    <div class="popup-title" id="popup-title"></div>
+    <div class="popup-meta-row">
+      <span class="popup-stars" id="popup-stars"></span>
+      <a id="popup-naver-link" href="#" target="_blank" class="popup-naver-mini">🗺 Naver Maps →</a>
+    </div>
+
+    <!-- Pill tag cloud -->
+    <div class="pill-section" id="popup-pills"></div>
+
+    <!-- Reviews section -->
+    <div class="reviews-section">
+      <div class="reviews-section-header">
+        <span class="reviews-section-label">Community Reviews</span>
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="lang-en" onclick="switchLang('en')">EN</button>
+          <button class="lang-btn" id="lang-kr" onclick="switchLang('kr')">한국어</button>
+        </div>
+      </div>
+      <div id="reviews-list"></div>
+    </div>
+
+    <div class="popup-actions">
+      <a id="popup-naver-action" href="#" target="_blank" class="popup-naver">🗺 Ready to go? → Naver Maps</a>
+<a href="01 Review page/write-a-review.html" class="popup-reviews">Leave a Review</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── PILL CONFIG ───
+const PILL_GROUPS = {
+  safety:   { label: 'Safety & Comfort',  cls: 'pill-safety'  },
+  comfort:  { label: 'Overall Feel',      cls: 'pill-comfort' },
+  access:   { label: 'Accessibility',     cls: 'pill-access'  },
+  solo:     { label: 'Solo Experience',   cls: 'pill-solo'    },
+};
+
+// Randomised reviewer affiliations for beta
+const AFFILIATIONS = [
+  'Exchange student · Ewha',
+  'Graduate student · Ewha',
+  'International student · Ewha',
+  'Undergraduate · Sookmyung',
+  'Exchange student · Sookmyung',
+  'Graduate student · Sungshin',
+  'Exchange student · Sungshin',
+  'Undergraduate · Ewha',
+];
+function affiliation(seed) {
+  return AFFILIATIONS[seed % AFFILIATIONS.length];
+}
+
+// ─── REAL PLACE DATA ───
+const places = [
+  {
+    id: 1, cat: 'cafe',
+    name: 'Pie Hole',
+    type: '☕ Study Café',
+    stars: '★★★★★',
+    pills: {
+      safety:  ['✓ No uncomfortable interactions'],
+      comfort: ['✓ Clean & welcoming', '✓ Relaxed atmosphere'],
+      access:  [],
+      solo:    ['✓ Good solo seating'],
+    },
+    naver: 'https://naver.me/FtThMkuS',
+    reviews: {
+      en: [
+        'The place was really good to go with my friends and overall, the first floor is good to have a chat with a group of friends but maybe the second floor would be better if you want to study or focus on working. The pies are really delicious.',
+        'I came here in the afternoon with two friends and the place felt cozy right away. The first floor was better for chatting, while the second floor seemed quieter and better for studying. The pies were honestly really good, and I liked that the atmosphere felt casual and not intimidating.',
+        'This is the kind of place I would recommend for a relaxed dessert stop near Sinchon. It can get a little busy, but I still felt comfortable staying for a while. The staff were nice, the space felt clean, and it was easy to go with friends without feeling rushed.',
+      ],
+      kr: [
+        '친구들이랑 가기 정말 좋았어요. 전체적으로 1층은 여러 명이 같이 이야기하기 좋고, 공부하거나 조용히 집중하고 싶다면 2층이 더 괜찮을 것 같아요. 파이도 정말 맛있었습니다.',
+        '오후에 친구 두 명이랑 방문했는데 들어가자마자 아늑한 느낌이 들었어요. 1층은 수다 떨기 좋고, 2층은 조금 더 조용해서 공부하기에도 괜찮아 보였어요. 파이는 기대 이상으로 맛있었고, 분위기도 부담 없이 편안했습니다.',
+        '신촌 근처에서 편하게 디저트 먹고 싶을 때 추천하고 싶은 곳이에요. 조금 붐빌 때도 있지만 그래도 오래 앉아 있기 불편하지 않았어요. 직원분들도 친절했고, 공간도 깨끗해서 친구들이랑 가기 좋았습니다.',
+      ],
+    },
+    pin: { top: '32%', left: '24%' }
+  },
+  {
+    id: 2, cat: 'wellness',
+    name: '연세아름다운산부인과의원',
+    type: '🌿 Clinic & Wellness',
+    stars: '★★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone', '✓ Private & discreet'],
+      comfort: ['✓ Respectful staff', '✓ Female doctor available'],
+      access:  ['✓ English-speaking staff'],
+      solo:    ['✓ Solo appointment friendly'],
+    },
+    naver: 'https://naver.me/5ssTCTOj',
+    reviews: {
+      en: [
+        'The head gyno speaks English really well and she answered all my questions and made me feel safe.',
+        "Doctor Park is really nice and makes you feel really comfortable when explaining your concerns. I think it's pretty safe and convenient since it's near a woman's university.",
+        'I had a good experience at this clinic. As a foreigner, at first I was worried because it was my first time at a clinic in Korea but the treatment was very fast and effective. The main doctor speaks English and explained everything nicely.',
+      ],
+      kr: [
+        '원장님이 영어를 정말 잘하시고, 제가 궁금했던 부분도 하나하나 잘 답해주셔서 안심이 됐어요.',
+        '박 선생님이 정말 친절하시고, 걱정되는 부분을 이야기할 때 편하게 느낄 수 있도록 잘 설명해주셨어요. 여대 근처에 있어서 위치도 편하고, 전체적으로 안전하고 편안한 느낌이 들었습니다.',
+        '외국인으로서 처음에는 조금 걱정했는데, 한국에서 처음 가본 병원인데도 진료가 빠르고 좋았어요. 원장님이 영어로 설명도 잘해주셨고, 전체적으로 친절했습니다.',
+      ],
+    },
+    pin: { top: '28%', left: '22%' }
+  },
+  {
+    id: 3, cat: 'cafe',
+    name: 'Buttoncrumbs',
+    type: '☕ Study Café',
+    stars: '★★★★',
+    pills: {
+      safety:  ['✓ Felt safe'],
+      comfort: ['✓ Friendly staff', '✓ Clean space'],
+      access:  ['✓ Foreigner-friendly'],
+      solo:    [],
+    },
+    naver: 'https://naver.me/xs3G7MSL',
+    reviews: {
+      en: [
+        "The coffee is really good but I would avoid it during the weekends because it's a bit busy but overall the staff is super nice.",
+        'I stopped by with a friend and we both liked the relaxed atmosphere. It felt more like a casual dessert café than a study café, so I would recommend it for talking and resting rather than working. The space was clean and easy to enjoy.',
+        'The café has a really cute and warm feeling, especially if you like small cozy places. I would probably avoid peak hours because it can feel a bit crowded, but overall it was comfortable. The staff were friendly and the desserts looked really nice.',
+      ],
+      kr: [
+        '커피는 정말 맛있었지만 주말에는 사람이 많아서 피하는 게 좋을 것 같아요. 그래도 전체적으로 직원분들이 정말 친절했습니다.',
+        '친구랑 같이 갔는데 둘 다 편안한 분위기가 마음에 들었어요. 공부하기보다는 이야기하고 쉬기 좋은 디저트 카페에 가까운 느낌이었고, 공간도 깨끗하고 편하게 즐기기 좋았습니다.',
+        '아기자기하고 따뜻한 분위기의 카페예요. 작은 공간을 좋아한다면 마음에 들 것 같아요. 피크 시간대에는 조금 붐빌 수 있지만, 전반적으로 편안했고 직원분들도 친절했어요.',
+      ],
+    },
+    pin: { top: '30%', left: '26%' }
+  },
+  {
+    id: 4, cat: 'gym',
+    name: '피아트짐 신촌점',
+    type: '🏋️ Gym & Fitness',
+    stars: '★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone'],
+      comfort: ['✓ Professional trainers', '✓ No unwanted comments'],
+      access:  ['✓ Beginner-friendly'],
+      solo:    ['✓ Solo-friendly'],
+    },
+    naver: 'https://map.naver.com/p/entry/place/1733985632',
+    reviews: {
+      en: [
+        'Lately, my shoulders and shoulder blades had been hurting a lot while working out. Coach Hyojong carefully checked what was wrong overall, identified the causes, and explained how to solve them. He really helped correct the areas that had been bothering me. Coach Hyojong is seriously the best.',
+        'I liked that the trainer explained things carefully instead of making me feel embarrassed for not knowing how to use the equipment. The space felt professional, and I did not feel uncomfortable exercising there. It would be a good option for beginners.',
+        'The gym felt welcoming and not too intimidating. I went during a less busy time, which made it easier to focus on my workout. The trainer was attentive, and I felt comfortable asking basic questions.',
+      ],
+      kr: [
+        '운동하다가 어깨랑 견갑 쪽이 많이 아파서 치료도 받고 쉬고 있었는데, 효종 코치님 수업을 받게 됐어요. 꼼꼼히 봐주시고 원인과 해결 방법도 자세히 설명해주셨어요. 효종 코치님 진짜 최고예요.',
+        '트레이너분이 기구 사용법을 하나하나 차분하게 설명해주셔서 제가 잘 몰라도 민망하지 않았어요. 공간도 전문적인 느낌이었고, 운동하는 동안 불편하거나 눈치 보이는 느낌이 없었습니다.',
+        '헬스장이 전체적으로 환영받는 느낌이었고, 너무 부담스럽거나 위압적인 분위기가 아니었어요. 사람이 적은 시간대에 갔더니 운동에 더 집중하기 좋았습니다.',
+      ],
+    },
+    pin: { top: '36%', left: '20%' }
+  },
+  {
+    id: 5, cat: 'cafe',
+    name: '말릭커피',
+    type: '☕ Study Café',
+    stars: '★★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone'],
+      comfort: ['✓ Welcoming atmosphere', '✓ Cozy & warm'],
+      access:  ['✓ Foreigner-friendly'],
+      solo:    ['✓ Solo-friendly', '✓ Good for a quiet solo visit'],
+    },
+    naver: 'https://map.naver.com/p/entry/place/1908776850',
+    reviews: {
+      en: [
+        "The stylish interior makes it feel almost like you're in Europe. The cozy and warm atmosphere was really nice. I ordered a hot café latte and a cherry pie — the cherry pie was incredibly delicious. The café has already been open for 9 years. There's clearly a reason it has lasted so long.",
+        'I visited around lunchtime and got seated without waiting. The café felt stylish but still warm, and it was comfortable enough to sit alone. I liked the interior a lot, and the atmosphere made it a nice place for a casual solo outing.',
+        'This café felt cozy and calm, especially if you want to take a break from a busy area. The drinks were good, and the space had a soft, relaxing mood. I would come back alone or with one friend.',
+      ],
+      kr: [
+        '인테리어가 멋져서 마치 유럽에 온 것 같은 느낌이 들었어요. 아늑하고 따뜻한 분위기도 정말 좋았습니다. 체리파이는 정말 맛있었어요. 오픈한 지 오래된 이유가 있는 곳 같아요.',
+        '점심시간쯤 방문했는데 웨이팅 없이 바로 앉을 수 있었어요. 카페가 세련되면서도 따뜻한 느낌이라 혼자 앉아 있기에도 편했습니다.',
+        '바쁜 동네에서 잠깐 쉬고 싶을 때 가기 좋은 아늑하고 차분한 카페예요. 음료도 괜찮았고, 공간 전체가 부드럽고 편안한 분위기였습니다.',
+      ],
+    },
+    pin: { top: '34%', left: '30%' }
+  },
+  {
+    id: 6, cat: 'cafe',
+    name: '댓커피',
+    type: '☕ Study Café',
+    stars: '★★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone'],
+      comfort: ['✓ Quiet & calm', '✓ Kind staff'],
+      access:  [],
+      solo:    ['✓ Solo-friendly'],
+    },
+    naver: 'https://map.naver.com/p/entry/place/1116487772',
+    reviews: {
+      en: [
+        "Visited for lunch without a reservation — got seated right away. Such a quiet and cute café! I happened to stop by while passing through and was so happy to discover it. The coffee was delicious, and the tiramisu was freshly made to order.",
+        'I found this place while walking around and it felt like a cute hidden café. The staff were kind, and the coffee was better than I expected. It is not a huge space, but it felt comfortable and friendly.',
+        'The café had a peaceful mood and felt nice for a short rest. I liked the small, warm atmosphere. I would recommend it for coffee and a quiet conversation.',
+      ],
+      kr: [
+        '점심에 예약 없이 방문했는데 바로 앉을 수 있었어요. 조용하고 귀여운 카페였습니다. 커피도 맛있었고, 티라미수도 바로 만들어주셔서 더 맛있었습니다.',
+        '근처를 걷다가 우연히 발견한 작은 숨은 카페 같은 곳이었어요. 직원분들도 친절했고, 커피도 생각보다 훨씬 맛있었습니다.',
+        '잠깐 쉬어가기 좋은 평화로운 분위기의 카페였어요. 커피 마시면서 조용히 이야기하기 좋은 곳으로 추천합니다.',
+      ],
+    },
+    pin: { top: '29%', left: '23%' }
+  },
+  {
+    id: 7, cat: 'cafe',
+    name: '꽃피다이화다방',
+    type: '☕ Study Café',
+    stars: '★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone'],
+      comfort: ['✓ Quiet & calm', '✓ Traditional atmosphere'],
+      access:  [],
+      solo:    ['✓ Solo-friendly', '✓ Good for focused work'],
+    },
+    naver: 'https://map.naver.com/p/entry/place/36639958',
+    reviews: {
+      en: [
+        "From the moment I walked in, the calm atmosphere stood out right away. The interior was quiet and relaxing, which made it a great place to focus. There were plenty of seats, and each spot had its own outlet. The view overlooking Ewha was beautiful.",
+        'The interior felt calm and traditional, which made the café feel different from other places near campus. There were many seats, so it seemed good for students who want to study or talk quietly.',
+        'I liked how peaceful the atmosphere was. It felt like a good place to sit for a while without feeling rushed. The overall feeling was comfortable and charming.',
+      ],
+      kr: [
+        '들어가자마자 차분한 분위기가 바로 느껴졌어요. 내부가 조용하고 편안해서 집중하기 좋은 공간이었습니다. 좌석도 많고 자리마다 콘센트가 있어서 공부하는 여대생분들도 많이 보였어요.',
+        '전통적이고 차분한 인테리어가 인상적이어서 학교 근처의 다른 카페들과는 조금 다른 느낌이었어요. 좌석도 많아서 조용히 공부하거나 이야기하고 싶은 학생들에게 좋을 것 같았습니다.',
+        '평화로운 분위기가 정말 좋았어요. 오래 앉아 있어도 눈치 보이거나 급한 느낌이 없었습니다.',
+      ],
+    },
+    pin: { top: '27%', left: '21%' }
+  },
+  {
+    id: 8, cat: 'wellness',
+    name: '서울대학교관악캠퍼스부속의원',
+    type: '🌿 Clinic & Wellness',
+    stars: '★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone'],
+      comfort: ['✓ Kind staff', '✓ Welcoming for women'],
+      access:  [],
+      solo:    ['✓ Solo appointment friendly'],
+    },
+    naver: 'https://map.naver.com/p/entry/place/20489414',
+    reviews: {
+      en: [
+        "The doctors and nurses were all very kind, and it felt very comfortable and welcoming for women. If you make an online reservation in advance, you'll be able to see the doctor much faster!",
+        'The clinic felt clean and organized, and the staff explained the process clearly. It was not fancy, but it felt reliable and comfortable. I think it is useful if you are near campus and need a basic medical visit.',
+        'I liked that the visit felt straightforward and not stressful. The environment was quiet, and I did not feel uncomfortable asking questions.',
+      ],
+      kr: [
+        '의사 선생님과 간호사 선생님들이 모두 친절하셔서 여성들도 편안하게 방문할 수 있는 분위기였어요. 미리 온라인 예약하고 가면 훨씬 빠르게 진료를 볼 수 있습니다.',
+        '병원이 깨끗하고 정돈된 느낌이었고, 직원분들이 절차를 잘 설명해주셨어요. 캠퍼스 근처에서 기본 진료가 필요할 때 이용하기 좋은 곳이라고 생각해요.',
+        '진료 과정이 복잡하지 않고 부담스럽지 않아서 좋았어요. 분위기도 조용했고, 질문을 해도 불편한 느낌이 없었습니다.',
+      ],
+    },
+    pin: { top: '72%', left: '42%' }
+  },
+  {
+    id: 9, cat: 'cafe',
+    name: 'MTL 한남',
+    type: '☕ Study Café',
+    stars: '★★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone', '✓ Welcoming environment'],
+      comfort: ['✓ Trendy but relaxed'],
+      access:  ['✓ Foreigner-friendly'],
+      solo:    ['✓ Solo-friendly', '✓ Community atmosphere'],
+    },
+    naver: 'https://map.naver.com/p/entry/place/36648938',
+    reviews: {
+      en: [
+        "It's a café, but they also sell books inside the store, so you can buy one and start reading right away. They regularly host running events as well — they had different pace groups, which made it comfortable for everyone. The atmosphere overall felt very welcoming and safe.",
+        'This place had a trendy but still welcoming atmosphere. I liked that people were doing different things — some reading, some chatting, some there after running. It felt comfortable even as a woman visiting casually.',
+        'The space felt stylish and open, and I liked that it did not feel too formal. It was easy to sit and enjoy coffee without feeling out of place.',
+      ],
+      kr: [
+        '카페이지만 매장 안에서 책도 판매하고 있어서 바로 구매해서 읽을 수 있고, 러닝 이벤트도 자주 열려서 러닝 좋아하시는 분들에게 추천하고 싶습니다. 전체적으로 편안하고 안전한 느낌이라 부담 없이 방문하기 좋았습니다.',
+        '트렌디하지만 동시에 환영받는 느낌이 있는 공간이었어요. 여성 혼자 가볍게 방문해도 편안했어요.',
+        '공간이 세련되고 개방감이 있어서 좋았고, 너무 격식 있는 느낌이 아니라 더 편했습니다.',
+      ],
+    },
+    pin: { top: '48%', left: '52%' }
+  },
+  {
+    id: 10, cat: 'wellness',
+    name: '헬스보이짐PT&필라테스 영등포점',
+    type: '🌿 Clinic & Wellness',
+    stars: '★★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone', '✓ Private shower rooms'],
+      comfort: ['✓ Encouraging trainers', '✓ Clean space'],
+      access:  [],
+      solo:    ['✓ Comfortable going alone'],
+    },
+    naver: 'https://map.naver.com/p/entry/place/1518159911',
+    reviews: {
+      en: [
+        "She always adjusts the training based on my condition and strength that day, and she's constantly encouraging me with a smile, which makes working out really enjoyable. It especially felt like a very comfortable and non-intimidating place for women to train. The private shower rooms were a huge plus too.",
+        'The trainer adjusted the workout to my level and did not make me feel pressured. I appreciated that the session felt encouraging instead of intimidating. The space was clean, and I felt comfortable exercising there.',
+        'I liked that the gym did not feel too crowded when I visited. The staff were friendly, and the equipment looked well-maintained. It felt like a good place for women who want guidance while working out.',
+      ],
+      kr: [
+        '그날그날 제 컨디션과 근력 상태에 맞춰 운동을 조절해주시고, 항상 웃으면서 응원해주셔서 운동이 정말 즐거워요. 여성분들도 시선 부담 없이 운동하기 좋은 분위기였습니다. 개인 샤워실도 정말 큰 장점이에요.',
+        '트레이너분이 제 수준에 맞게 운동을 조절해주시고 부담을 주지 않아서 좋았어요. 운동이 위압적이기보다는 계속 응원받는 느낌이었습니다.',
+        '제가 방문했을 때는 헬스장이 너무 붐비지 않아서 좋았습니다. 직원분들도 친절했고 기구도 잘 관리되어 보였어요.',
+      ],
+    },
+    pin: { top: '58%', left: '36%' }
+  },
+  {
+    id: 11, cat: 'wellness',
+    name: '더데이즈헤어 본점',
+    type: '🌿 Clinic & Wellness',
+    stars: '★★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone'],
+      comfort: ['✓ Calm & professional', '✓ Patient staff'],
+      access:  ['✓ English-speaking stylist'],
+      solo:    ['✓ Solo appointment friendly'],
+    },
+    naver: 'https://naver.me/5qLDGQyh',
+    reviews: {
+      en: [
+        'After going there two times, I recommend this place especially to foreign women. I specifically reached out to the hairdresser Cherry who is fluent in English and who made me feel very comfortable. She took great care of me during the whole process.',
+        'The hairstylist listened carefully to what I wanted and made me feel comfortable during the whole appointment. I especially appreciated that they did not pressure me into extra services. The atmosphere felt calm and professional.',
+        'I had a nice experience here because the staff were gentle and patient. Even with limited Korean, I felt like they tried to understand what I wanted. The final result looked natural, and the visit felt very comfortable.',
+      ],
+      kr: [
+        '두 번 방문해보고 특히 외국인 여성분들에게 추천하고 싶은 곳이에요. 영어를 유창하게 하시는 체리 디자이너님께 따로 연락드렸는데, 전체 과정 동안 정말 편안하게 해주셨고 세심하게 관리해주셨어요.',
+        '디자이너분이 제가 원하는 스타일을 꼼꼼히 들어주시고, 시술 내내 편안하게 해주셨어요. 특히 추가 서비스를 강요하지 않아서 좋았습니다.',
+        '직원분들이 부드럽고 인내심 있게 대해주셔서 좋은 경험이었습니다. 한국어가 조금 부족해도 제가 원하는 걸 이해하려고 노력해주시는 느낌이었어요.',
+      ],
+    },
+    pin: { top: '33%', left: '28%' }
+  },
+  {
+    id: 12, cat: 'cafe',
+    name: '잠시',
+    type: '☕ Study Café',
+    stars: '★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone'],
+      comfort: ['✓ Calm & cozy', '✓ Neighbourhood feel'],
+      access:  [],
+      solo:    ['✓ Solo-friendly', '✓ Good for a slow afternoon'],
+    },
+    naver: 'https://naver.me/G8fs8l7l',
+    reviews: {
+      en: [
+        "Café 잠시 offers a cozy and calming atmosphere that feels comforting, like coming home. It's especially great for anxious girlies who want to escape the hustle and bustle of Seoul for a while. Bonus: they have super sweet cats.",
+        'This café felt calm and cozy, almost like visiting a small neighbourhood place. I think it is especially good if you want somewhere quiet to talk with a friend. The atmosphere was warm, and I felt comfortable staying for a while.',
+        'I visited because I had saved it for a long time, and it was worth it. The space felt peaceful, the staff were kind, and the overall mood was very soft. A nice place for a slow afternoon.',
+      ],
+      kr: [
+        '카페 잠시는 집에 온 것처럼 편안하고 차분한 분위기가 있는 곳이에요. 서울의 복잡함에서 잠깐 벗어나고 싶은 사람들에게 특히 좋을 것 같아요. 상주 고양이들이 정말 귀엽습니다.',
+        '작은 동네 카페에 온 것처럼 차분하고 아늑한 느낌이었어요. 조용히 친구와 이야기하고 싶을 때 특히 좋을 것 같습니다.',
+        '예전부터 저장해두고 가보고 싶었던 곳인데, 기대한 만큼 좋았습니다. 공간이 평화롭고 직원분들도 친절했으며 전체적인 분위기가 정말 부드러웠어요.',
+      ],
+    },
+    pin: { top: '31%', left: '32%' }
+  },
+  {
+    id: 13, cat: 'cafe',
+    name: '홈비스트로',
+    type: '☕ Study Café',
+    stars: '★★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone', '✓ Warm owner'],
+      comfort: ['✓ Homemade feel', '✓ Cozy & personal'],
+      access:  ['✓ English-speaking owner'],
+      solo:    ['✓ Solo meal friendly'],
+    },
+    naver: 'https://naver.me/GlRJQDqk',
+    reviews: {
+      en: [
+        "I went there multiple times to eat out by myself and I will come back every time I am at Busan. The small café is owned by a kind and gentle woman who puts so much love and effort into the interior, warm inviting atmosphere and delicious vegan food. I just feel very safe and comfortable coming there.",
+        'I went alone and felt very comfortable because the owner was warm and friendly. The food felt homemade and the space had a cozy, personal feeling. It is small, but that actually made it feel more welcoming.',
+        'This place felt safe and relaxed for a solo meal. I liked that the owner spoke kindly and made the visit feel easy. I would recommend it to someone who wants a quiet meal without feeling awkward eating alone.',
+      ],
+      kr: [
+        '혼자 밥 먹으러 여러 번 갔고, 부산에 갈 때마다 다시 가고 싶은 곳이에요. 친절하고 따뜻한 여성 사장님이 운영하시고, 올 때마다 정말 안전하고 편안하게 느껴집니다.',
+        '혼자 방문했는데 사장님이 따뜻하고 친절하셔서 정말 편안했어요. 음식도 집밥처럼 정성스럽고, 공간도 아늑하고 개인적인 느낌이 있었습니다.',
+        '혼밥하기에 안전하고 편안한 곳이었어요. 사장님이 친절하게 대해주셔서 방문이 부담스럽지 않았습니다.',
+      ],
+    },
+    pin: { top: '82%', left: '62%' }
+  },
+  {
+    id: 14, cat: 'cafe',
+    name: '라푀유 광안점',
+    type: '☕ Study Café',
+    stars: '★★★★',
+    pills: {
+      safety:  ['✓ Felt safe'],
+      comfort: ['✓ Thoughtful service', '✓ Clean space'],
+      access:  [],
+      solo:    ['✓ Comfortable going alone'],
+    },
+    naver: 'https://naver.me/GVV2RMrR',
+    reviews: {
+      en: [
+        'The Bakery is located right in front of Gwangalli beach offering a wonderful scenery. Not only do they have a wide variety of delicious pastries, but their kind service stood out to me. The employees made me feel very comfortable as they treated me very thoughtfully.',
+        'I came here for brunch and really liked the bright, cheerful atmosphere. The food was good and the staff were friendly, which made the visit feel comfortable.',
+        'This place felt cute and easy to enjoy. I liked the casual brunch mood, and the menu had options that felt fun and fresh.',
+      ],
+      kr: [
+        '광안리 해변 바로 앞에 있어서 경치가 정말 좋았어요. 다양한 종류의 맛있는 페이스트리가 있고, 친절한 서비스도 인상적이었습니다.',
+        '줄이 있어서 쉽게 눈에 띄는 빵집이었지만, 바쁜 와중에도 직원분들이 친절했어요.',
+        '인기 있는 곳인데도 정돈된 느낌이라 좋았어요. 빵들도 먹어볼 만했고, 직원분들이 빠르게 도와주셨습니다.',
+      ],
+    },
+    pin: { top: '85%', left: '65%' }
+  },
+  {
+    id: 15, cat: 'cafe',
+    name: 'Alive214',
+    type: '☕ Study Café',
+    stars: '★★★★★',
+    pills: {
+      safety:  [],
+      comfort: ['✓ Friendly staff'],
+      access:  ['✓ English-speaking staff'],
+      solo:    [],
+    },
+    naver: 'https://naver.me/x4FLmeJ1',
+    reviews: {
+      en: [
+        "It's such a good café if you want to celebrate a birthday or just a special occasion because the serving portions are good. The staff is really friendly and speak English as well so it was really comfortable.",
+        'The bakery was easy to notice because there was a line, but the staff were kind even though it was busy. The pastries looked beautiful, and the space felt clean.',
+        'I liked that the bakery felt popular but still organized. The pastries were worth trying, and the staff helped quickly.',
+      ],
+      kr: [
+        '생일이나 특별한 날을 가볍게 기념하고 싶을 때 가기 좋은 카페예요. 양도 괜찮고, 직원분들도 정말 친절하며 영어도 가능해서 편안했습니다.',
+        '브런치 먹으러 갔는데 밝고 아기자기한 분위기가 정말 좋았어요. 친구들과 함께 가기 좋은 곳이에요.',
+        '귀엽고 편하게 즐기기 좋은 곳이었어요. 캐주얼한 브런치 분위기가 마음에 들었습니다.',
+      ],
+    },
+    pin: { top: '35%', left: '29%' }
+  },
+  {
+    id: 16, cat: 'wellness',
+    name: '은평우태하피부과의원',
+    type: '🌿 Clinic & Wellness',
+    stars: '★★★★',
+    pills: {
+      safety:  ['✓ Felt safe'],
+      comfort: ['✓ Calm & respectful'],
+      access:  [],
+      solo:    ['✓ Solo appointment friendly'],
+    },
+    naver: 'https://naver.me/GeURhsFS',
+    reviews: {
+      en: [
+        "I really liked that there is an actual dermatologist helping you and doing the consultation. The head doctor is really friendly and spoke Korean slowly so it was quite comfortable to receive the consultation, although I'd recommend going with a friend that speaks Korean if you need to receive the service properly.",
+        'I visited because of a skin concern and felt satisfied with the consultation. The clinic was clean, and the doctor explained things in a way that felt calm and not rushed.',
+        'The clinic felt professional and organized. I appreciated that the staff were polite and the space felt hygienic.',
+      ],
+      kr: [
+        '실제 피부과 전문의가 직접 상담해주시는 점이 정말 좋았어요. 원장님이 친절하시고 한국어도 천천히 말씀해주셔서 상담받는 동안 꽤 편안했습니다.',
+        '피부 고민 때문에 방문했는데 상담이 만족스러웠어요. 원장님이 차분하고 서두르지 않는 느낌으로 설명해주셨습니다.',
+        '병원이 전문적이고 정돈된 느낌이었어요. 직원분들도 예의 바르셨고 공간도 위생적으로 느껴졌습니다.',
+      ],
+    },
+    pin: { top: '22%', left: '18%' }
+  },
+  {
+    id: 17, cat: 'wellness',
+    name: 'Eosseom Dermatology',
+    type: '🌿 Clinic & Wellness',
+    stars: '★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone'],
+      comfort: ['✓ Kind & thorough'],
+      access:  ['✓ English-speaking doctor'],
+      solo:    ['✓ Solo appointment friendly'],
+    },
+    naver: 'https://naver.me/xtgVIsdS',
+    reviews: {
+      en: [
+        'I have already gone there three times for skin treatment, and the doctor was very kind and understanding. She speaks English and actually listens carefully to your concerns.',
+        'This has become my regular dermatology clinic. The doctors are all kind, and they explain the causes of skin problems in detail. After about a month my skin recovered really well.',
+        'I went to remove some dark spots and moles, and the doctor explained everything kindly and in detail. The final cost was much lower than I expected, and the nurses carefully explained the treatment steps.',
+      ],
+      kr: [
+        '저는 이미 피부 치료를 세 번 받으러 갔으며, 의사 선생님은 매우 친절하고 이해심이 깊으셨습니다. 영어도 알고 실제로 당신의 고민을 들어 드립니다.',
+        '제가 정착한 피부과예요! 선생님들이 모두 친절하시고, 피부 트러블의 원인에 대해서도 자세히 설명해 주십니다.',
+        '기미와 점을 제거하려고 갔는데, 의사 선생님께서 친절하고 상세히 상담해주셨습니다. 금액도 생각보다 많이 나오진 않았습니다!',
+      ],
+    },
+    pin: { top: '38%', left: '34%' }
+  },
+  {
+    id: 18, cat: 'cafe',
+    name: 'Beaver Bake Shop',
+    type: '☕ Study Café',
+    stars: '★★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone'],
+      comfort: ['✓ Warm owner', '✓ Homemade feel'],
+      access:  [],
+      solo:    ['✓ Solo-friendly'],
+    },
+    naver: 'https://naver.me/5LoGdXJB',
+    reviews: {
+      en: [
+        "The owner has traveled through Latin America and several European countries, collecting bread recipes and learning different baking styles. She is really kind and thoughtful, and everything in her café feels fresh and delicious. I definitely recommend going.",
+        "This is one of those places I keep going back to. The bread is so fresh and delicious, and it feels light even after eating. Honestly, I wish this bakery could move closer to my house.",
+        'After discovering Beaver Bake Shop, I started buying stollen here every year during the holiday season. Not only the stollen — even the sandwiches are delicious.',
+      ],
+      kr: [
+        '소유자는 라틴아메리카와 여러 유럽 국가들을 여행하며 빵 레시피를 수집하고 다양한 베이킹 스타일을 배웠습니다. 그녀는 정말 친절하고 사려 깊으며, 모든 것이 신선하고 맛있습니다.',
+        '또간집 비버베이크샵!!! 진짜 빵 너무 신선하고 맛있습니다. 먹고나면 속도 편해서 자꾸 여기만 찾게됩니다.',
+        '저는 비버베이크샵을 알게된 후 매년 연말마다 슈톨렌을 사먹습니다! 빵 뿐만 아니라 샌드위치도 맛있어요.',
+      ],
+    },
+    pin: { top: '42%', left: '38%' }
+  },
+  {
+    id: 19, cat: 'wellness',
+    name: 'Hongdae VandS Dermatology',
+    type: '🌿 Clinic & Wellness',
+    stars: '★★★★★',
+    pills: {
+      safety:  ['✓ Felt safe alone'],
+      comfort: ['✓ Modern & professional'],
+      access:  ['✓ English consultation', '✓ Free translation service'],
+      solo:    ['✓ Solo appointment friendly'],
+    },
+    naver: 'https://naver.me/IgMJ7O5g',
+    reviews: {
+      en: [
+        'I have visited this clinic once for a skin treatment. The reservation system is easy and accessible for foreigners, and I could get a consultation online in Russian. The personnel was super friendly and helpful. I think the biggest advantage is their location right next to Hongik subway station, as well as a free translation service.',
+        'I liked that the clinic felt easy to access as a foreigner. The location near Hongik University Station was convenient, and the staff helped me understand the process without making me feel awkward.',
+        'I was a little nervous before the visit, but the consultation felt smooth and reassuring. The staff were friendly, and the translation support made the appointment much easier.',
+      ],
+      kr: [
+        '직원분들이 매우 친절했고 시설도 현대적이어서 편안한 분위기에서 서비스를 받을 수 있었습니다.',
+        '외국인도 이용하기 편한 병원이라는 느낌이 들어서 좋았어요. 홍대입구역 근처라 위치도 편했고, 직원분들이 절차를 이해하기 쉽게 도와주셔서 어색하거나 불편하지 않았습니다.',
+        '방문 전에는 조금 긴장했는데, 상담이 생각보다 편안하고 안심되는 분위기였어요. 통역 지원이 있어서 진료 과정이 훨씬 수월했습니다.',
+      ],
+    },
+    pin: { top: '40%', left: '27%' }
+  },
+];
+
+// ─── STATE ───
+let currentPlace = null;
+let currentLang  = 'en';
+const expandedCards = new Set();
+
+// ─── RENDER PINS ───
+function renderPins(filter) {
+  const layer = document.getElementById('pins-layer');
+  layer.innerHTML = '';
+  const filtered = filter === 'all' ? places : places.filter(p => p.cat === filter);
+  document.getElementById('pin-count').textContent =
+    `${filtered.length} reviewed place${filtered.length !== 1 ? 's' : ''}`;
+
+  filtered.forEach(place => {
+    const pin = document.createElement('div');
+    pin.className = `map-pin pin-${place.cat}`;
+    pin.style.top  = place.pin.top;
+    pin.style.left = place.pin.left;
+    pin.innerHTML = `
+      <div class="pin-bubble"><div class="pin-bubble-inner">${place.type.split(' ')[0]}</div></div>
+      <div class="pin-label">${place.name}</div>
+    `;
+    pin.onclick = () => openPopup(place);
+    layer.appendChild(pin);
+  });
+}
+
+// ─── FILTER ───
+function filterCat(btn, cat) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPins(cat);
+}
+
+// ─── BUILD PILLS ───
+function buildPills(place) {
+  const container = document.getElementById('popup-pills');
+  container.innerHTML = '';
+
+  const heading = document.createElement('div');
+  heading.className = 'pill-section-heading';
+  heading.textContent = 'What women noticed';
+  container.appendChild(heading);
+
+  Object.entries(PILL_GROUPS).forEach(([key, meta]) => {
+    const pills = place.pills[key];
+    if (!pills || pills.length === 0) return;
+    const group = document.createElement('div');
+    group.className = 'pill-group';
+    const cloud = document.createElement('div');
+    cloud.className = 'pill-cloud';
+    pills.forEach(text => {
+      const pill = document.createElement('span');
+      pill.className = `pill-tag ${meta.cls}`;
+      pill.textContent = text;
+      cloud.appendChild(pill);
+    });
+    group.appendChild(cloud);
+    container.appendChild(group);
+  });
+}
+
+// ─── BUILD REVIEW CARDS ───
+function buildReviews(place, lang) {
+  expandedCards.clear();
+  const list = document.getElementById('reviews-list');
+  list.innerHTML = '';
+  const reviews = place.reviews[lang] || place.reviews['en'];
+
+  reviews.forEach((text, i) => {
+    const role = affiliation(place.id * 10 + i);
+    const cardId = `rc-${i}`;
+
+    const card = document.createElement('div');
+    card.className = 'review-card';
+
+    const meta = document.createElement('div');
+    meta.className = 'review-card-meta';
+    meta.innerHTML = `<span class="reviewer-role">${role}</span>`;
+    card.appendChild(meta);
+
+    const textEl = document.createElement('div');
+    textEl.className = 'review-card-text truncated';
+    textEl.id = cardId;
+    textEl.textContent = text;
+    card.appendChild(textEl);
+
+    // Read more button — only show if text overflows
+    const btn = document.createElement('button');
+    btn.className = 'read-more-btn';
+    btn.textContent = 'Read more ↓';
+    btn.onclick = () => toggleCard(cardId, btn);
+    card.appendChild(btn);
+
+    list.appendChild(card);
+
+    // Check if truncation is needed after render
+    setTimeout(() => {
+      if (textEl.scrollHeight <= textEl.clientHeight + 4) {
+        btn.style.display = 'none';
+      }
+    }, 60);
+  });
+}
+
+function toggleCard(cardId, btn) {
+  const el = document.getElementById(cardId);
+  if (expandedCards.has(cardId)) {
+    expandedCards.delete(cardId);
+    el.classList.add('truncated');
+    btn.textContent = 'Read more ↓';
+  } else {
+    expandedCards.add(cardId);
+    el.classList.remove('truncated');
+    btn.textContent = 'Show less ↑';
+  }
+}
+
+// ─── LANG TOGGLE ───
+function switchLang(lang) {
+  currentLang = lang;
+  document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+  document.getElementById('lang-kr').classList.toggle('active', lang === 'kr');
+  if (currentPlace) buildReviews(currentPlace, lang);
+}
+
+// ─── POPUP OPEN/CLOSE ───
+function openPopup(place) {
+  currentPlace = place;
+  currentLang  = 'en';
+
+  document.getElementById('popup-badge').textContent = place.type;
+  document.getElementById('popup-title').textContent = place.name;
+  document.getElementById('popup-stars').textContent = place.stars;
+  document.getElementById('popup-naver-link').href   = place.naver;
+  document.getElementById('popup-naver-action').href = place.naver;
+
+  document.getElementById('lang-en').classList.add('active');
+  document.getElementById('lang-kr').classList.remove('active');
+
+  buildPills(place);
+  buildReviews(place, 'en');
+
+  document.getElementById('reviewPopup').classList.add('open');
+}
+
+function closePopup() {
+  document.getElementById('reviewPopup').classList.remove('open');
+}
+
+document.getElementById('reviewPopup').addEventListener('click', function(e) {
+  if (e.target === this) closePopup();
+});
+
+// ─── INIT ───
+renderPins('all');
+</script>
+</body>
+</html>
